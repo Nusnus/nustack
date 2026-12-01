@@ -6,11 +6,11 @@
     "hosts": "scripts/hosts.sh"
   },
   "devDependencies": {
-    "@biomejs/biome": ">=2.6.4",
-    "@opencode/plugin": ">=2.2.5",
-    "@types/bun": ">=1.4.4",
+    "@biomejs/biome": ">=2.6.8",
+    "@opencode/plugin": ">=2.4.1",
+    "@types/bun": ">=1.4.5",
     "@types/json-schema": ">=7.0.15",
-    "markdownlint-cli2": ">=0.24.0",
+    "markdownlint-cli2": ">=0.24.2",
     "typescript": ">=7.0.2"
   },
   "private": true,
