@@ -11,6 +11,7 @@ The layout is part of the design: on its own, it says what the parts are, which 
 
 - **Give each folder one area and each file one responsibility you can state in a line,** and move a file when its responsibility moves. A second responsibility splits the file; size alone does not.
 - **Choose the top-level split, by domain, by layer or both, that makes the design readable, and nest by area within it.** Two or more files that serve one area, such as a domain concept, an outside system or a stage, share a package named for it, and a package holds more than one module. A module whose parts are concepts of their own becomes a package. Files in one folder whose names share a prefix no tool requires are a missing package.
+- **Write the tree before the code, and read each folder's listing alone.** Each entry is a part of what the folder is named for, and an entry that is a part of another goes inside it.
 - **Where parts form layers, show in the layout which build on which.**
 - **Helpers that tests share sit in one folder beside the [test tiers](../principle-deterministic-tests/SKILL.md),** except one the test framework scopes by place, which stays with the tests it serves while they share a tier.
 - **A folder or module exists once it has content.**

@@ -10,6 +10,8 @@ triggers: [user]
 Build from proven designs that fit the problem: each part has one responsibility and sits with the data it serves, and the code is short because its structure fits.
 
 - **Invent a structure only where no battle-tested design pattern fits.**
+- **Design an interface from its caller's side.** Write the lines a caller writes before the code behind them: few, in domain terms, wiring no internals.
+- **Use the newest idiom the oldest targeted runtime offers.**
 - **Fix the general path, not one variant.** When shared code branches on one provider, client or kind, find why the general path is wrong for it and fix that; prefer a fix that removes an exception to one that adds one.
 - **Start from object-oriented design that follows SOLID,** and build another shape only where it fits better. A class exposes only what its clients use, and depends on an abstraction once a dependency has a second implementation, even a test double.
 - **Earn a low line count through design;** where fewer lines read worse, keep the clearer code.

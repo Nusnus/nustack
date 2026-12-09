@@ -47,6 +47,7 @@ const HOST_PROMPT = "the host's own system prompt"
 const HIDDEN = [
   "language-python",
   "principle-boundaries",
+  "principle-delivery",
   "principle-dependencies",
   "principle-design",
   "principle-deterministic-tests",

@@ -12,6 +12,24 @@ All notable changes to nustack are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- The [`delivery`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-delivery/SKILL.md) principle keeps the work in the open: a check runs where its result can change the next step, a long one last and on a head nothing changes until it ends, the user watches the work in a draft pull request from the first part that passes its checks, one agent writes each change unless the user splits the writing, each agreement is recorded, and a correction is read as the goal that was missed; where a playbook says when a check runs or a pull request opens, its steps set that moment.
+- The [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook changes what an existing project does, from the lines its users will write, through the tree and a draft pull request on the first part that works, to that pull request marked ready after its long checks.
+- The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook reviews a change someone else wrote: the goal first, then the tree, then one pass for each rule, and it reviews each new head while a high or medium finding is left.
+
+### Changed
+
+- [`design`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-design/SKILL.md) designs an interface from its caller's side, in the newest idiom the oldest targeted runtime offers.
+- [`layout`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-layout/SKILL.md) writes the tree before the code and reads each folder's listing alone, and [`naming`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-naming/SKILL.md) reads a name with its whole path.
+- [`self-explanatory code`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-self-explanatory-code/SKILL.md) asks a package's or module's docstring to summarize enough that a reader need not open the code, writes each docstring's claims from the code, changes the code where a comment would explain what a better name or structure would show, and treats what a task gives as context to reason from: the result holds what follows from an example, a name or a decision the agent was given or read, and the piece itself only where its reason holds or the user asks for it.
+- [`DRY`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-dry/SKILL.md) checks the copies of a fact by reading every copy, and [`deterministic tests`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-deterministic-tests/SKILL.md) keeps runs on a real system that answers differently each time out of the tests and the checks, in a folder and under a command of their own.
+- [`long term`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-long-term/SKILL.md) keeps out of the repository each word that dates a text and what belongs only to the machine the work was done on.
+- [`responses`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-responses/SKILL.md) answers at the size of the question, asks one decision at a time, makes each status stand alone, says when nothing waits on the person, keeps a table for short values, and reads each response cold before it is sent.
+- [`nus-mode`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/SKILL.md) runs what it delivers on each runtime, platform and backend it promises to support, carries the user's rules through each summary and sees a safe run fail before it says a thing cannot be done, and [`language-python`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/language-python/SKILL.md) says which idiom fits a lifetime and a stream.
+- For nustack's maintainers:
+  - `AGENTS.md` lets a playbook step say when in its task a principle's rule applies.
+
 ## [0.0.6] - 2026-11-13
 
 nustack's sixth release rewords nus-mode, the mode that has a coding agent build software to a senior engineer's bar, so it reads more easily and asks what it asked before. The rewording covers the mode itself, its six playbooks, each of which holds one task as numbered steps, eleven of the fourteen principles, the skills the agent reads for one kind of decision each, and the Python skill. The new project playbook keeps a project's own skills in `.agents/skills/`, and makes a symlink of whatever a host reads in place of that folder or of `AGENTS.md`, such as `CLAUDE.md`, so every host reads the same instructions and skills. Steph Ango's six Obsidian skills move to a newer upstream commit. The fixes reach only nustack's maintainers, in the scripts, tests and environment setup they work with.

@@ -17,6 +17,7 @@ A Python project's tools, and the form a principle takes where Python changes it
 
 ## Code
 
+- [Design](../principle-design/SKILL.md): a resource with a lifetime is a context manager, a stream is an iterator its caller loops over, each async where it waits on I/O, and a callback appears only where a framework calls one.
 - [Boundaries](../principle-boundaries/SKILL.md): a pydantic model forbids extra fields in a format the project owns. Where the source is typed, such as JSON or TOML, each value the source has a literal for takes a strict type at every depth, such as `StrictInt` in `tuple[StrictInt, ...]`, and a type it has none for, such as a tuple, enum or `Path`, stays lax.
 - [Dependencies](../principle-dependencies/SKILL.md): an import-linter contract keeps I/O modules out of the pure ones, and Ruff's banned-API list adds each outside subpackage import-linter cannot forbid alone, such as `urllib.request` beside `urllib.parse`. Neither sees a pure module call an I/O builtin or method, such as `open` or `Path.read_text`, so keep those out by hand.
 - [Types](../principle-types/SKILL.md): data of unknown type is `object` until `isinstance`, `match` or a `TypeIs` function narrows it, code past the boundary states its types instead of using `Any` or a type-ignore, and Ruff's banned-API list holds `typing.cast` and `typing_extensions.cast`.

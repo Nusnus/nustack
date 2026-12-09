@@ -15,7 +15,7 @@
 
 nustack is a plugin for Claude Code, Cursor, Devin and OpenCode. It gives your coding agent nus-mode: Tomer Nosrati's way of building software, as one mode. On each task, nus-mode:
 
-1. follows the [playbook](plugin/skills/nus-mode/SKILL.md#playbooks) that fits, if one does, to start a project, investigate a problem, align existing code, cut lines from a project or audit a project;
+1. follows the [playbook](plugin/skills/nus-mode/SKILL.md#playbooks) that fits, if one does, to start a project, change one, review a change, investigate a problem, align existing code, cut lines from a project or audit a project;
 2. reads, in full, each principle the work touches;
 3. puts your project's own rules first;
 4. rereads the work as a newcomer would, and fixes each [friction point](plugin/skills/nus-mode/SKILL.md#goal) before it finishes.
@@ -92,6 +92,7 @@ Each row holds the skill's own description. nus-mode reads its principle skills,
 | [principle-deterministic-tests](plugin/skills/principle-deterministic-tests/SKILL.md) | Tests that each fail when, and only when, the behaviour they guard breaks. |
 | [principle-self-explanatory-code](plugin/skills/principle-self-explanatory-code/SKILL.md) | Code that explains itself, and docs for what it cannot say. |
 | [principle-pr-descriptions](plugin/skills/principle-pr-descriptions/SKILL.md) | PR descriptions a reviewer takes in at a glance. |
+| [principle-delivery](plugin/skills/principle-delivery/SKILL.md) | Work the user can watch and trust: checks that earn their time, one author, and nothing agreed left behind. |
 | [principle-responses](plugin/skills/principle-responses/SKILL.md) | Replies, status updates, questions and reports a person takes in at a glance. |
 | [language-python](plugin/skills/language-python/SKILL.md) | Python's tools, and where Python changes how a principle applies. |
 
