@@ -2,7 +2,8 @@
 
 All notable changes to nustack are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-[Unreleased]: https://github.com/Nusnus/nustack/compare/v0.0.6...HEAD
+[Unreleased]: https://github.com/Nusnus/nustack/compare/v0.0.7...HEAD
+[0.0.7]: https://github.com/Nusnus/nustack/releases/tag/v0.0.7
 [0.0.6]: https://github.com/Nusnus/nustack/releases/tag/v0.0.6
 [0.0.5]: https://github.com/Nusnus/nustack/releases/tag/v0.0.5
 [0.0.4]: https://github.com/Nusnus/nustack/releases/tag/v0.0.4
@@ -11,6 +12,10 @@ All notable changes to nustack are recorded here. The format follows [Keep a Cha
 [0.0.1]: https://github.com/Nusnus/nustack/releases/tag/v0.0.1
 
 ## [Unreleased]
+
+## [0.0.7] - 2026-12-09
+
+nustack's seventh release adds a principle and two playbooks to nus-mode, the mode that has a coding agent build software to a senior engineer's bar. Delivery is the fifteenth of the principles, the skills the agent reads for one kind of decision each: it has the agent show its work in a draft pull request from the first part that passes its checks, run each check where its result can change the next step, and record what it agrees with the user. The two playbooks, each of which holds one task as numbered steps, bring the count to eight: one changes what an existing project does, and the other reviews a change someone else wrote. Eight more principles, nus-mode itself and the Python skill gain rules: among them, an interface is designed from its caller's side, a project's tree is written before its code, and a response answers at the size of its question.
 
 ### Added
 
