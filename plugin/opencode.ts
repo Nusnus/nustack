@@ -1,6 +1,7 @@
 /**
- * The OpenCode plugin: registers each folder under skills/ by its SKILL.md frontmatter, and puts nus-mode's text back
- * in each request of a session that loaded it once a summary drops it, since agents often skip reloading it themselves.
+ * The OpenCode plugin: registers each folder under skills/ by its SKILL.md frontmatter, hidden from the model where
+ * the frontmatter says so, and refuses a broken install, naming what broke. Once a summary drops nus-mode's text,
+ * the plugin puts it back in each request of a session that loaded it, since agents often skip reloading it themselves.
  */
 import { readdir } from "node:fs/promises"
 import { dirname, join } from "node:path"
@@ -22,19 +23,14 @@ class BrokenInstall extends Error {
 export default {
   id: "nustack",
   async setup(context) {
-    const folders = await readdir(SKILLS, { withFileTypes: true }).catch((error) => {
-      throw new BrokenInstall(`${SKILLS} is unreadable (${error})`)
+    const entries = await readdir(SKILLS, { withFileTypes: true }).catch((error) => {
+      throw new BrokenInstall(`${SKILLS} cannot be read (${error})`)
     })
+    const link = entries.find((entry) => entry.isSymbolicLink())
+    if (link !== undefined)
+      throw new BrokenInstall(`${join(SKILLS, link.name)} is a symlink, which some hosts skip`)
     const skills = await Promise.all(
-      folders
-        .filter((entry) => entry.isDirectory() || entry.isSymbolicLink())
-        .map((entry) => {
-          if (entry.isSymbolicLink())
-            throw new BrokenInstall(
-              `${join(SKILLS, entry.name)} is a symlink, which some hosts skip`,
-            )
-          return load(entry.name)
-        }),
+      entries.filter((entry) => entry.isDirectory()).map((entry) => load(entry.name)),
     )
     const mode = skills.find((skill) => skill.id === MODE)
     if (mode === undefined) throw new BrokenInstall(`${join(SKILLS, MODE, "SKILL.md")} is missing`)

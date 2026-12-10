@@ -1,9 +1,7 @@
 /**
  * The OpenCode plugin's promises: it registers every skill folder by its frontmatter's name and description, hides
  * the principle and language skills from the model, disposes of what it registered once the host stops it, puts
- * nus-mode back once a summary drops it, only in a session that loaded it, and refuses a broken install by name. It
- * sits at tests/opencode.test.ts rather than mirroring the plugin's path, since tests/ holds this one test, and a
- * tests/plugin/ folder would add a package of one module, which plugin/skills/principle-layout/SKILL.md rules out.
+ * nus-mode back once a summary drops it, only in a session that loaded it, and refuses a broken install by name.
  */
 import { expect, test } from "bun:test"
 import { once } from "node:events"
@@ -12,7 +10,7 @@ import { createServer } from "node:net"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import type { Plugin, Skill } from "@opencode/plugin"
-import plugin from "../plugin/opencode.ts"
+import plugin from "../../plugin/opencode.ts"
 
 type Context = Plugin.Context
 type Json = Parameters<Context["storage"]["set"]>[1]
@@ -39,7 +37,7 @@ type Callbacks = {
 // Makes a skills folder, and returns what stops anything its removal leaves running, such as a socket's server.
 type Build = (skills: string) => Promise<void | (() => Promise<void>)>
 
-const PLUGIN = join(import.meta.dirname, "..", "plugin")
+const PLUGIN = join(import.meta.dirname, "..", "..", "plugin")
 const MODE_FOLDER = join(PLUGIN, "skills", "nus-mode")
 const BODY = contentOf(await Bun.file(join(MODE_FOLDER, "SKILL.md")).text()).trim()
 const RELOAD = `${BODY}\n\nBase directory for this skill: ${MODE_FOLDER}`
@@ -149,6 +147,7 @@ async function start(setup = plugin.setup, storage = new Map<string, Json>()) {
   ) => {
     const call = {
       tool,
+      codemode: false,
       sessionID: session as Executed["sessionID"],
       agent: "build" as Executed["agent"],
       messageID: "m" as Executed["messageID"],
@@ -178,13 +177,18 @@ async function start(setup = plugin.setup, storage = new Map<string, Json>()) {
 }
 
 test.each([
-  ["no skills folder", async () => {}, /\/skills is unreadable \(.+\)/],
+  ["no skills folder", async () => {}, /\/skills cannot be read \(.+\)/],
   [
     "a symlinked skill folder",
     async (skills: string) => {
       await mkdir(join(skills, "..", "elsewhere"), { recursive: true })
       await mkdir(skills)
+      // A skill folder with no SKILL.md on each side of the symlink, by name and by creation. A plugin that throws at
+      // the symlink before it awaits the loads it started leaves their errors unhandled, which fails the run under
+      // whichever test is running, wherever the filesystem lists such a folder first.
+      for (const broken of ["a", "b"]) await mkdir(join(skills, broken))
       await symlink(join(skills, "..", "elsewhere"), join(skills, "x"))
+      for (const broken of ["y", "z"]) await mkdir(join(skills, broken))
     },
     "/skills/x is a symlink",
   ],

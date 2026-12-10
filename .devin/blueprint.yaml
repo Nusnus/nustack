@@ -16,7 +16,7 @@ maintenance:
           "Darwin arm64") target=darwin-aarch64 ;;
           *) echo "Bun has no build for $platform" >&2; exit 1 ;;
         esac
-        tag=bun-v1.4.4
+        tag=bun-v1.4.5
         work=$(mktemp -d)
         trap 'rm -rf "$work"' EXIT
         mkdir -p "$HOME/.bun/bin"

@@ -93,11 +93,11 @@ for (const [path, marketplace] of marketplaces) {
     )
 }
 // Claude Code reads a marketplace's own description at the top level
-// (https://code.claude.com/docs/en/plugin-marketplaces), Cursor under metadata
-// (https://cursor.com/docs/reference/plugins#marketplace-manifest-fields).
+// (https://code.claude.com/docs/en/plugins/marketplace-reference#top-level-fields), Grok Build under metadata
+// (https://docs.grok.com/build/agents-window/reference/plugins#marketplace-manifest-fields).
 const claudeDescription = stringAt(MARKETPLACES[0], marketplaces[0]?.[1], "description")
-const cursorDescription = stringAt(MARKETPLACES[1], marketplaces[1]?.[1], "metadata.description")
-if (claudeDescription !== cursorDescription)
+const grokBuildDescription = stringAt(MARKETPLACES[1], marketplaces[1]?.[1], "metadata.description")
+if (claudeDescription !== grokBuildDescription)
   problems.push(
     `${MARKETPLACES[1]}: the marketplace description differs from ${MARKETPLACES[0]}'s; copy it`,
   )

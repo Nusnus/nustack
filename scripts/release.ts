@@ -20,20 +20,21 @@ else if (args.join(" ") === "publish") await publish(false)
 else if (args.join(" ") === "publish --dry-run") await publish(true)
 else
   fail(
-    `Run bump <version>, notes or publish [--dry-run]; got ${args.join(" ") || "no arguments"}`,
+    `scripts/release.ts: takes bump <version>, notes or publish [--dry-run]; got ${args.join(" ") || "no arguments"}`,
     2,
   )
 
 // A rerun after a bump stopped partway finishes it: each file already at the version is left as it is.
 async function bump(version: string, date: string) {
   if (!SEMVER.test(version))
-    fail(`Give the version as <major>.<minor>.<patch>, such as 0.1.0; got ${version}`, 2)
+    fail(
+      `scripts/release.ts: takes the version as <major>.<minor>.<patch>, such as 0.1.0; got ${version}`,
+      2,
+    )
   const changelog = await Bun.file(CHANGELOG).text()
   const texts = new Map<string, string>()
   for (const path of VERSIONED) texts.set(path, await Bun.file(path).text())
-  const versions = new Map(
-    [...texts].map(([path, text]) => [path, versionOf(path, JSON.parse(text))]),
-  )
+  const versions = new Map([...texts].map(([path, text]) => [path, versionOf(path, text)]))
   const others = [...new Set(versions.values())].filter((each) => each !== version)
   if (others.length > 1)
     fail(
@@ -200,6 +201,7 @@ async function problemAt(commit: string, version: string): Promise<string | unde
     if (committed !== version)
       return `${path}: holds ${JSON.stringify(committed) ?? "no version"} at ${commit}`
   }
+  return undefined
 }
 
 async function notes(): Promise<string> {
@@ -213,10 +215,16 @@ async function notes(): Promise<string> {
 }
 
 async function current(): Promise<string> {
-  return versionOf(VERSION_SOURCE, await Bun.file(VERSION_SOURCE).json())
+  return versionOf(VERSION_SOURCE, await Bun.file(VERSION_SOURCE).text())
 }
 
-function versionOf(path: string, manifest: unknown): string {
+function versionOf(path: string, text: string): string {
+  let manifest: unknown
+  try {
+    manifest = JSON.parse(text)
+  } catch (error) {
+    fail(`${path}: is not JSON (${error}); fix it`)
+  }
   const { version } = Object(manifest)
   if (typeof version !== "string")
     fail(

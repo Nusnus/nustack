@@ -8,7 +8,7 @@ What a reviewer, person or agent, holds each pull request to beyond `bun run che
 - **A new script, check, workflow, test or dependency names where the owner approved it.**
 - **A finding names every instance of its flaw** in the repository.
 - **The `CHANGELOG.md` entry describes the change the diff makes.**
-- **The description matches the diff at the head commit.**
+- **The description follows [PR descriptions](plugin/skills/principle-pr-descriptions/SKILL.md) at the head commit.**
 - **A claim that a tool or host behaves some way is checked** in its current documentation or source, and the finding links where.
 
 ## The plugin

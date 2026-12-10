@@ -1,6 +1,6 @@
 /**
- * The plugin manifests of Claude Code, Cursor and Devin, which hold the same fields, and the one whose version a release
- * publishes; OpenCode reads plugin/package.json.
+ * The plugin manifests of Claude Code, Grok Build and Devin, which hold the same fields, and the one whose version a
+ * release publishes; OpenCode reads plugin/package.json.
  */
 export const MANIFESTS = [
   "plugin/.claude-plugin/plugin.json",

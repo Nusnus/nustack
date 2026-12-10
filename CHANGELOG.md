@@ -13,6 +13,44 @@ All notable changes to nustack are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Each skill vendored from obsidian-skills moves to a newer upstream commit.
+- [`delivery`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-delivery/SKILL.md) asks an agent working on its own to commit the first files of a repeated pattern by themselves, and push them where the project has a remote, so the branch shows the pattern before the rest.
+- [`layout`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-layout/SKILL.md) lets a test folder that mirrors a source path hold one module.
+- [`deterministic tests`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-deterministic-tests/SKILL.md) and [`delivery`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-delivery/SKILL.md) each reword one rule to read on the first pass, with no change to what that rule asks.
+- The [`new-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/new-project.md) and [`audit`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/audit.md) playbooks and [`deterministic tests`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-deterministic-tests/SKILL.md) link [`long term`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-long-term/SKILL.md)'s rule on fixing a problem at its cause, where each applied the rule unnamed.
+- `README.md` shows an example task for the existing-project and review playbooks.
+- `README.md` names Grok Build, the host it called Cursor, and follows that host's documentation and Claude Code's to the pages they moved to.
+- `README.md` links obsidian-skills at `obsidianmd/obsidian-skills`, the address `kepano/obsidian-skills` redirects to.
+- The OpenCode plugin's error for a skills folder it cannot read says `cannot be read`, as its error for a `SKILL.md` does.
+- For nustack's maintainers:
+  - The OpenCode plugin's test sits at `tests/plugin/opencode.test.ts`, mirroring the plugin's path.
+  - The OpenCode plugin's test of a symlinked skill folder holds broken skill folders beside the symlink, so the run fails where the plugin refuses the symlink before it awaits the loads it started.
+  - `AGENTS.md` names both scripts that read the skill prefixes, and links the long-term rule on dated words where it restated it.
+  - `REVIEW.md` holds each description to the PR descriptions principle by a link, where it restated one of its rules.
+  - `vendor.json` names `obsidianmd/obsidian-skills` as obsidian-skills' upstream.
+  - The release workflow says why it fetches `main`'s full history.
+  - The check script and the manifests' list name Grok Build, the host they called Cursor, and the check script links Claude Code's moved marketplace reference.
+  - The release script opens each usage error with its own name, as the other scripts do.
+  - nustack's development runs on Bun 1.4.5, Biome 2.6.10, `@opencode/plugin` 2.5.1, `@types/bun` 1.4.5, markdownlint-cli2 0.24.2 and, in the vendor workflow, create-pull-request 8.1.3, each raised from an earlier release.
+
+### Fixed
+
+- On GitHub, the [`new-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/new-project.md) playbook, and align through it, protects the project's default branch, whatever its name.
+- The [`polish`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/polish.md) playbook pushes or commits each change's branch in a project that takes no pull requests, as align does.
+- The [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's last step asks for the description's checks only where the project takes pull requests, and its reply names each project rule read.
+- The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook's reply names each rule passed.
+- The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook's last step and the [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's third each state their done condition so it reads one way.
+- The [`audit`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/audit.md) playbook's last step also checks that each kept finding has its route and that no two share a cause and a route, and says what a marked finding is: a decision for whoever decides.
+- `README.md` gives its Grok Build steps for the Agents Window and editor, with a local copy for the editor alone, links the host's steps for a team marketplace and for a local copy, and says how each developer installs nustack from the marketplace and when to remove the local copy, where it said auto refresh sends each merge to the team.
+- `README.md` says to pick nus-mode in Grok Build's Agents Window with the key that keeps it for the task, where it said to press that key after typing the task and named the CLI too.
+- `README.md` gives Claude Code's reading of `AGENTS.md` as its default, which a setting changes.
+- The OpenCode plugin refuses an install that holds a symlinked skill folder with the symlink's error alone, where a broken skill folder listed before it added a second error that nothing handled.
+- For nustack's maintainers:
+  - The release script names a manifest that is not JSON, where it printed the parse error alone.
+  - The release skill says `bump` changes nothing where it refuses and prints what to fix, where it listed refusals that differed from the script's.
+
 ## [0.0.7] - 2026-12-09
 
 nustack's seventh release adds a principle and two playbooks to nus-mode, the mode that has a coding agent build software to a senior engineer's bar. Delivery is the fifteenth of the principles, the skills the agent reads for one kind of decision each: it has the agent show its work in a draft pull request from the first part that passes its checks, run each check where its result can change the next step, and record what it agrees with the user. The two playbooks, each of which holds one task as numbered steps, bring the count to eight: one changes what an existing project does, and the other reviews a change someone else wrote. Eight more principles, nus-mode itself and the Python skill gain rules: among them, an interface is designed from its caller's side, a project's tree is written before its code, and a response answers at the size of its question.

@@ -13,7 +13,7 @@
 
 <br>
 
-nustack is a plugin for Claude Code, Cursor, Devin and OpenCode. It gives your coding agent nus-mode: Tomer Nosrati's way of building software, as one mode. On each task, nus-mode:
+nustack is a plugin for Claude Code, Devin, Grok Build and OpenCode. It gives your coding agent nus-mode: Tomer Nosrati's way of building software, as one mode. On each task, nus-mode:
 
 1. follows the [playbook](plugin/skills/nus-mode/SKILL.md#playbooks) that fits, if one does, to start a project, change one, review a change, investigate a problem, align existing code, cut lines from a project or audit a project;
 2. reads, in full, each principle the work touches;
@@ -22,7 +22,7 @@ nustack is a plugin for Claude Code, Cursor, Devin and OpenCode. It gives your c
 
 ## Install
 
-In [Claude Code](https://code.claude.com/docs/en/discover-plugins):
+In [Claude Code](https://code.claude.com/docs/en/plugins/install):
 
 ```text
 /plugin marketplace add Nusnus/nustack
@@ -37,7 +37,7 @@ opencode plugin add 'github:Nusnus/nustack#main::path:plugin'
 
 In [Devin](https://docs.devin.ai/product-guides/plugins), add a plugin from the repository `Nusnus/nustack`, subdirectory `plugin`.
 
-In [Cursor](https://cursor.com/docs/plugins), an admin on a Teams or Enterprise plan imports `https://github.com/Nusnus/nustack` as a team marketplace with Import from Repo; with the Cursor GitHub App installed, Enable Auto Refresh sends each merge to `main` to the team. To try nustack before that, or on other plans, copy this repository's `plugin/` folder to `~/.cursor/plugins/local/nustack/` and run Developer: Reload Window, where local plugin imports are allowed; to update, replace the folder and reload.
+For [Grok Build](https://docs.grok.com/build/agents-window/plugins)'s Agents Window and editor, an admin on a Teams or Enterprise plan [adds a team marketplace](https://docs.grok.com/build/agents-window/plugins#add-a-team-marketplace) from `https://github.com/Nusnus/nustack`. Each developer then finds nustack in Customize, and installs it there unless the admin set it to install by default. To try nustack in the editor before that, or on other plans, copy this repository's `plugin/` folder to `~/.cursor/plugins/local/nustack/` and follow the host's [local test steps](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally); to update, replace the folder and reload. Remove the folder once nustack installs from the team marketplace, since the editor loads both copies.
 
 Each host's link says how to update.
 
@@ -49,12 +49,14 @@ To have every session in a project work in nus-mode, add this line to the projec
 Work in this repository in nus-mode: load the skill before you start.
 ```
 
-Claude Code reads AGENTS.md only where no CLAUDE.md, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in the working directory or above it, [as its documentation says](https://code.claude.com/docs/en/memory#when-claude-code-reads-agents-md), so make a project's CLAUDE.md a symlink to AGENTS.md, once AGENTS.md holds any instructions CLAUDE.md held. The [new-project playbook](plugin/skills/nus-mode/playbooks/new-project.md) writes AGENTS.md beside a CLAUDE.md symlinked to it, and symlinks `.claude/skills` to `.agents/skills/`, where it keeps the project's own skills.
+By default, Claude Code reads AGENTS.md only where no CLAUDE.md, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in the working directory or above it, [as its documentation says](https://code.claude.com/docs/en/memory#when-claude-code-reads-agents-md), so make a project's CLAUDE.md a symlink to AGENTS.md, once AGENTS.md holds any instructions CLAUDE.md held. The [new-project playbook](plugin/skills/nus-mode/playbooks/new-project.md) writes AGENTS.md beside a CLAUDE.md symlinked to it, and symlinks `.claude/skills` to `.agents/skills/`, where it keeps the project's own skills.
 
 To use nus-mode for one task, invoke it with the task:
 
 ```text
 /nustack:nus-mode Start a CLI that tracks expenses.
+/nustack:nus-mode Add CSV export to the expenses CLI.
+/nustack:nus-mode Review pull request 42.
 /nustack:nus-mode Investigate why the nightly export times out.
 /nustack:nus-mode Align this repository.
 /nustack:nus-mode Polish this repository.
@@ -64,7 +66,7 @@ To use nus-mode for one task, invoke it with the task:
 | Host | Invoke |
 | :-- | :-- |
 | Claude Code, Devin | `/nustack:nus-mode <task>` |
-| Cursor | Type `/`, pick nus-mode, then type the task; in the Agents Window or the CLI, press Option+Enter, Alt+Enter on Windows, instead of Enter to [keep it for the task](https://cursor.com/docs/agent/prompting#custom-modes) |
+| Grok Build's Agents Window and editor | Type `/`, pick nus-mode, then type the task; in the Agents Window, pick it with Option+Enter, Alt+Enter on Windows, instead of Enter to [keep it for the task](https://docs.grok.com/build/agents-window/agent/prompting#custom-modes) |
 | OpenCode | `@nus-mode <task>` |
 
 It asks you about each open decision until you tell it to [work on its own](plugin/skills/nus-mode/SKILL.md#standing-rules); even then, unless you or the project's rules allow it, it asks before an action outside its own work and pull request that others see or it cannot undo, such as a merge.
@@ -98,7 +100,7 @@ Each row holds the skill's own description. nus-mode reads its principle skills,
 
 </details>
 
-Steph Ango's [obsidian-skills](https://github.com/kepano/obsidian-skills) ship unchanged, and each loads when a task matches its description.
+Steph Ango's [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) ship unchanged, and each loads when a task matches its description.
 
 <details>
 <summary>The Obsidian skills</summary>

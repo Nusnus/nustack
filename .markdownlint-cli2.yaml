@@ -1,4 +1,4 @@
-# Rules: https://github.com/DavidAnson/markdownlint/blob/v0.42.0/doc/Rules.md
+# Rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
 config:
   # Each paragraph and list entry keeps to one line, so a diff shows the
   # sentence that changed instead of a rewrapped block.
@@ -28,10 +28,10 @@ overrides:
       MD033:
         allowed_elements: [details, div, sub, summary]
       # The first-line title rule skips only the PR template:
-      # https://github.com/DavidAnson/markdownlint/blob/v0.42.0/doc/md041.md
+      # https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md
       # It opens on the comment and centred header a description starts from,
       # where an inline disable comment would land in every description:
-      # https://github.com/DavidAnson/markdownlint-cli2/tree/v0.24.0#markdownlint-cli2jsonc
+      # https://github.com/DavidAnson/markdownlint-cli2#markdownlint-cli2jsonc
       MD041: false
     combine: merge
   # Each CHANGELOG.md release repeats the section headings Keep a Changelog
