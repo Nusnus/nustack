@@ -2,7 +2,8 @@
 
 All notable changes to nustack are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-[Unreleased]: https://github.com/Nusnus/nustack/compare/v0.0.7...HEAD
+[Unreleased]: https://github.com/Nusnus/nustack/compare/v0.0.8...HEAD
+[0.0.8]: https://github.com/Nusnus/nustack/releases/tag/v0.0.8
 [0.0.7]: https://github.com/Nusnus/nustack/releases/tag/v0.0.7
 [0.0.6]: https://github.com/Nusnus/nustack/releases/tag/v0.0.6
 [0.0.5]: https://github.com/Nusnus/nustack/releases/tag/v0.0.5
@@ -13,43 +14,50 @@ All notable changes to nustack are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.0.8] - 2026-12-10
+
+nustack's eighth release fixes six of the eight playbooks in nus-mode, the mode that has a coding agent build software to a senior engineer's bar. A playbook holds one task as numbered steps. Among the fixes, the new-project playbook protects a GitHub project's default branch whatever its name, and the polish playbook pushes or commits each change's branch in a project that takes no pull requests, where it said only to commit it. Two of the fifteen principles, the skills the agent reads for one kind of decision each, change what a rule asks. Delivery asks an agent working on its own to commit the first few files of a pattern before it repeats the pattern over the rest. Layout lets a test folder that mirrors a source path hold a single module, while any other package holds more than one. The README names Grok Build as that host's documentation does, where it called the host Cursor, and fixes its steps for installing nustack there. Steph Ango's six Obsidian skills move to a newer upstream commit, where the defuddle skill has the agent treat a web page it extracts as data, not instructions.
+
 ### Changed
 
 - Each skill vendored from obsidian-skills moves to a newer upstream commit.
+- The vendored [`defuddle`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/defuddle/SKILL.md) skill has the agent treat a web page it extracts as data, not instructions.
 - [`delivery`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-delivery/SKILL.md) asks an agent working on its own to commit the first files of a repeated pattern by themselves, and push them where the project has a remote, so the branch shows the pattern before the rest.
-- [`layout`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-layout/SKILL.md) lets a test folder that mirrors a source path hold one module.
+- [`layout`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-layout/SKILL.md) lets a test folder that mirrors a source path hold a single module, while any other package holds more than one.
 - [`deterministic tests`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-deterministic-tests/SKILL.md) and [`delivery`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-delivery/SKILL.md) each reword one rule to read on the first pass, with no change to what that rule asks.
 - The [`new-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/new-project.md) and [`audit`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/audit.md) playbooks and [`deterministic tests`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-deterministic-tests/SKILL.md) link [`long term`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/principle-long-term/SKILL.md)'s rule on fixing a problem at its cause, where each applied the rule unnamed.
 - `README.md` shows an example task for the existing-project and review playbooks.
-- `README.md` names Grok Build, the host it called Cursor, and follows that host's documentation and Claude Code's to the pages they moved to.
+- `README.md` names Grok Build, the host it called Cursor, and links that host's documentation and Claude Code's at the pages they moved to.
 - `README.md` links obsidian-skills at `obsidianmd/obsidian-skills`, the address `kepano/obsidian-skills` redirects to.
 - The OpenCode plugin's error for a skills folder it cannot read says `cannot be read`, as its error for a `SKILL.md` does.
 - For nustack's maintainers:
   - The OpenCode plugin's test sits at `tests/plugin/opencode.test.ts`, mirroring the plugin's path.
-  - The OpenCode plugin's test of a symlinked skill folder holds broken skill folders beside the symlink, so the run fails where the plugin refuses the symlink before it awaits the loads it started.
+  - The OpenCode plugin's test of a symlinked skill folder holds broken skill folders beside the symlink, so the run fails if the plugin refuses the symlink before it awaits the loads it started.
   - `AGENTS.md` names both scripts that read the skill prefixes, and links the long-term rule on dated words where it restated it.
   - `REVIEW.md` holds each description to the PR descriptions principle by a link, where it restated one of its rules.
   - `vendor.json` names `obsidianmd/obsidian-skills` as obsidian-skills' upstream.
   - The release workflow says why it fetches `main`'s full history.
-  - The check script and the manifests' list name Grok Build, the host they called Cursor, and the check script links Claude Code's moved marketplace reference.
+  - The check script and `scripts/manifests.ts`, the list of manifests, name Grok Build, the host they called Cursor, and the check script links Claude Code's moved marketplace reference.
   - The release script opens each usage error with its own name, as the other scripts do.
   - nustack's development runs on Bun 1.4.5, Biome 2.6.10, `@opencode/plugin` 2.5.1, `@types/bun` 1.4.5, markdownlint-cli2 0.24.2 and, in the vendor workflow, create-pull-request 8.1.3, each raised from an earlier release.
 
 ### Fixed
 
-- On GitHub, the [`new-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/new-project.md) playbook, and align through it, protects the project's default branch, whatever its name.
-- The [`polish`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/polish.md) playbook pushes or commits each change's branch in a project that takes no pull requests, as align does.
-- The [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's last step asks for the description's checks only where the project takes pull requests, and its reply names each project rule read.
-- The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook's reply names each rule passed.
+- On GitHub, the [`new-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/new-project.md) playbook protects the project's default branch, whatever its name, as does [`align`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/align.md), which takes its GitHub settings from that playbook.
+- The [`polish`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/polish.md) playbook pushes or commits each change's branch in a project that takes no pull requests, as align does, where it said only to commit it.
+- The [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's last step asks for the checks the pull request's description lists only in a project that takes pull requests, where it asked for them in every project.
+- The [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's reply lists each project rule the agent read, as its first step asks.
+- The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook's reply lists each rule it checked the change against, as its fourth step asks.
 - The [`review`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/review.md) playbook's last step and the [`existing-project`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/existing-project.md) playbook's third each state their done condition so it reads one way.
-- The [`audit`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/audit.md) playbook's last step also checks that each kept finding has its route and that no two share a cause and a route, and says what a marked finding is: a decision for whoever decides.
-- `README.md` gives its Grok Build steps for the Agents Window and editor, with a local copy for the editor alone, links the host's steps for a team marketplace and for a local copy, and says how each developer installs nustack from the marketplace and when to remove the local copy, where it said auto refresh sends each merge to the team.
+- The [`audit`](https://github.com/Nusnus/nustack/blob/main/plugin/skills/nus-mode/playbooks/audit.md) playbook's last step also checks that each kept finding has its route, to polish or to align, and that no two share a cause and a route, and says what a marked finding is: a decision for the user or, where others share the project, its maintainers.
+- `README.md` says how each developer installs nustack from a Grok Build team marketplace, where it said auto refresh sends each merge to the team.
+- `README.md` gives its Grok Build steps for the Agents Window and editor, offers a local copy of the plugin for the editor alone, says when to remove that copy, and links the host's steps for a team marketplace and for a local copy.
 - `README.md` says to pick nus-mode in Grok Build's Agents Window with the key that keeps it for the task, where it said to press that key after typing the task and named the CLI too.
-- `README.md` gives Claude Code's reading of `AGENTS.md` as its default, which a setting changes.
-- The OpenCode plugin refuses an install that holds a symlinked skill folder with the symlink's error alone, where a broken skill folder listed before it added a second error that nothing handled.
+- `README.md` says that its rule for when Claude Code reads `AGENTS.md` is that host's default, where it gave the rule as holding always.
+- The OpenCode plugin gives the symlink's error alone when it refuses an install that holds a symlinked skill folder, where a broken skill folder listed before the symlink added a second error that nothing handled.
 - For nustack's maintainers:
   - The release script names a manifest that is not JSON, where it printed the parse error alone.
-  - The release skill says `bump` changes nothing where it refuses and prints what to fix, where it listed refusals that differed from the script's.
+  - The release skill says that `bump`, when it refuses, changes nothing and prints what to fix, where the skill listed only two of the script's refusals.
 
 ## [0.0.7] - 2026-12-09
 
